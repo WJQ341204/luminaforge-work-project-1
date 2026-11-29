@@ -1,0 +1,124 @@
+# ── 密钥 / 环境变量（绝不提交）──
+.env
+.env.*
+!.env.example
+*.secret
+launcher_config.json
+
+# ── 日志 ──
+*.log
+*.out
+_logs/
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+
+# ── Node.js ──
+node_modules/
+web/node_modules/
+nuxt-app/node_modules/
+
+# ── Nuxt ──
+.nuxt/
+.output/
+.nitro/
+.cache/
+nuxt-app/.nuxt/
+nuxt-app/.output/
+
+# ── 构建产物 ──
+build/
+dist/
+*.spec.bak
+*.tsbuildinfo
+web/vite.config.js
+web/vite.config.d.ts
+
+# ── 运行时产物（story2 管线）──
+story2/videos/
+story2/videos_v1_bak/
+story2/output/
+story2/voice_lines/
+story2/subs/
+story2/__pycache__/
+story2/shot_*_kf*.png
+
+# ── ComfyUI 模型（太大，不放仓库）──
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# ── CosyVoice2 模型 ──
+cosyvoice2/pretrained_models/
+cosyvoice2/cosy_env/
+
+# ── 临时文件 ──
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+cut*.png
+
+# ── IDE ──
+.idea/
+.vscode/
+*.iml
+.qoder/
+
+# ── 数据库 ──
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ── 大文件 ──
+*.tar.gz
+*.zip
+*.7z
+
+# ── 测试 / 归档 ──
+_archive/
+_corrupted_backup/
+_subtest/
+test_output/
+test_ltx23_output/
+
+# ── 二进制素材（按需生成，不入库）──
+bgm/*.mp3
+sfx/*.mp3
+sfx/action/*.mp3
+sfx/ambient/*.mp3
+sfx/transition/*.mp3
+sfx/_generated/
+resources/fonts/
+resources/*.png
+resources/*.ico
+story2/refs/
+cosyvoice2/cn_refs/*.wav
+output/
+
+# ── 第三方 vendored 依赖（手动管理，不再入库）──
+# OpenMontage：云端视频引擎的 provider 工具来源（engines/cloud.py 靠 sys.path 注入 + 懒加载封装它）。
+# 原为 v12.3 时整目录快照导入（90MB / 2104 文件），2026-10-12 改为手动管理以缩小主仓体积。
+# 恢复方式：见 scripts/fetch_openmontage.ps1 或 docs/VENDORED_DEPS.md
+OpenMontage/
+
+# ── 本次安全清理：不入库的个人/环境信息与第三方插件 ──
+_plugins/
+.dsh-project-memory/
+.dsh-memory/
+.research/
+comfyui/hist_*.json
+comfyui/obj_info_raw.json
+*.part??.zip

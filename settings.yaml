@@ -1,0 +1,45 @@
+# novel-to-video-codex 工业化配置（设计文档 docs/INDUSTRIALIZATION.md §2.4）
+# ⚠️ 实际出片模式由 .env 的 DEFAULT_VIDEO_MODE 决定，当前 = agnes_i2v
+# （本地 Qwen 出关键帧 → Agnes 图生视频，LOCAL_KEYFRAME=1）
+# 本文件只驱动 industrial_bridge 的本地 LTX/Wan 工业引擎；
+# 当 DEFAULT_VIDEO_MODE 不是 local/auto 时，该引擎会被跳过，下面的值不生效。
+engines:
+  cloud:
+    video_mode: agnes_i2v     # 与 .env DEFAULT_VIDEO_MODE 保持一致（仅作记录，不参与路由）
+    priority: [seedance_ark, kling_official, minimax, jimeng, grok,
+               fal_kling, fal_seedance, fal_minimax, runway, veo]
+    max_cost_per_clip_usd: 1.0
+    timeout_seconds: 900
+  local:
+    local_kind: wan5b        # LTX 工业引擎的本地后端；agnes_i2v 模式下不生效
+                             # comfyui(LTX) | wan(A14B) | wan5b(TI2V-5B)
+                             # 32G 显存已可改 wan（Wan2.2-A14B）获更高画质，需先备 A14B 权重
+    checkpoint: ltx-2.3-22b-dev-fp8.safetensors
+    text_encoder: gemma_3_12B_it_fpmixed.safetensors
+    quality: high            # normal|high（high=96帧/4s；步数恒 8+3，蒸馏模型加步数有害）
+    width: 672               # 本机 RTX 4060 8GB 低显存档；32G 卡可改回 960
+    height: 1152             # 本机 RTX 4060 8GB 低显存档；32G 卡可改回 1728
+    frames: 65               # 本机 RTX 4060 8GB 低显存档；32G 卡可改回 96
+                             # 注：960×1728×96 约 staging 23GB，8GB 卡会卡死，32G 可容纳
+                             # ⚠️ 2026-10-16：32G 卡在租用的算力服务器上，本开发机实测仅
+                             # RTX 4060 Laptop 8GB——在本机直接跑必须临时把 width/height/frames
+                             # 调回 672/1152/65，否则必卡死。H3 也部署在那台租用服务器上。
+    fps: 24
+
+quality:
+  min_duration_ratio: 0.8
+  min_frames: 24
+  min_file_size: 10000
+  face_similarity: 0.5
+  max_retries: 2
+  retry_strategy: [reseed, switch_engine, rewrite_prompt]
+
+queue:
+  max_concurrency: 2
+  budget_usd: 10.0
+  resume: true
+
+subtitles:
+  style: ass
+  timing: line_accurate     # line_accurate | even_split
+

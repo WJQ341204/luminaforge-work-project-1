@@ -1,0 +1,31 @@
+{
+  "1": {
+    "class_type": "FB_Qwen3TTSCustomVoice",
+    "inputs": {
+      "text": "{{TEXT}}",
+      "speaker": "{{VOICE}}",
+      "model_choice": "0.6B",
+      "device": "auto",
+      "precision": "bf16",
+      "language": "Auto",
+      "seed": "{{SEED}}",
+      "instruct": "{{INSTRUCT}}",
+      "max_new_tokens": 2048,
+      "top_p": 1.0,
+      "top_k": 50,
+      "temperature": 0.9,
+      "repetition_penalty": 1.05,
+      "attention": "auto",
+      "unload_model_after_generate": true,
+      "custom_model_path": "",
+      "custom_speaker_name": ""
+    }
+  },
+  "2": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "audio": ["1", 0],
+      "filename_prefix": "qwen3tts"
+    }
+  }
+}
